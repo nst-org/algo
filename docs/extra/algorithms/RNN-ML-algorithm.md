@@ -71,8 +71,8 @@ print(output)
 ### Time Complexity
 RNNs process data sequentially, making them computationally intensive for long sequences.
 
-- **Time Complexity**: `O(T)`  
-  Each step in a sequence of length `T` requires constant time to process.
+- **Time Complexity**: `O(T * H * (D + H))`  
+  Each of the `T` steps multiplies the input by an `H × D` weight matrix and the previous hidden state by an `H × H` weight matrix, where `D` is the input size. When `D` is not larger than `H`, this is `O(T * H²)`.
 
 ### Space Complexity
 RNNs maintain a hidden state for each step in the sequence.
