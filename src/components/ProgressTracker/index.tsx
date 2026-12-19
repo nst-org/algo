@@ -142,6 +142,7 @@ const ProgressTracker = ({ topicId, topicTitle }: Props) => {
       {/* Toggle Button */}
       <button
         type="button"
+        aria-pressed={isCompleted}
         onClick={toggleProgress}
         style={{
           display: 'inline-flex',
