@@ -112,6 +112,10 @@ class FibonacciHeap:
                     break
             for c in children:
                 c.parent = None
+                c.left = z.left
+                c.right = z
+                z.left.right = c
+                z.left = c
 
         # Remove z from root list
         if z == z.right:
@@ -123,7 +127,15 @@ class FibonacciHeap:
 
         self.total_nodes -= 1
         if self.total_nodes > 0 and self.min_node is not None:
-            pass  # In full implementation, consolidate here
+            curr = self.min_node
+            min_node = curr
+            while True:
+                if curr.key < min_node.key:
+                    min_node = curr
+                curr = curr.right
+                if curr == self.min_node:
+                    break
+            self.min_node = min_node
 
         return z
 
