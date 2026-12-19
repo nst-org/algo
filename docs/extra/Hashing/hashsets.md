@@ -184,6 +184,7 @@ using namespace std;
 string clean_email(const string& email) {
     string local, domain;
     bool in_domain = false;
+    bool ignore_plus = false;
     for (char ch : email) {
         if (ch == '@') {
             in_domain = true;
@@ -191,8 +192,8 @@ string clean_email(const string& email) {
         if (in_domain) {
             domain += ch;  // Copy the domain part as is
         } else if (ch == '+') {
-            break;  // Ignore the part after '+'
-        } else if (ch != '.') {
+            ignore_plus = true;  // Ignore the rest of the local part after '+'
+        } else if (!ignore_plus && ch != '.') {
             local += ch;  // Copy the local part, ignoring '.'
         }
     }
