@@ -223,6 +223,10 @@ const PublicProfileBadgePage = (): React.ReactElement => {
               ) : (
                 /* Embed Code View */
                 <div className="space-y-6">
+                  <p className="text-sm opacity-75 m-0 leading-relaxed">
+                    Copy Markdown into your GitHub or GitLab README.md file, HTML into your website, or use the direct image URL wherever an image link is needed.
+                  </p>
+
                   {/* Markdown Snippet */}
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
