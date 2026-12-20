@@ -141,11 +141,6 @@ public class HashTable {
         ht.display();
     }
 }
-
-# Example usage
-hash_table = HashTable()
-hash_table.table = {'apple': 10, 'banana': 20}
-hash_table.delete('apple')
 ```
 
 ### Example Code (JavaScript)
