@@ -28,6 +28,8 @@ During DFS traversal, a cycle exists if we encounter a vertex that:
 
 If we only skip the parent, any other visited neighbor indicates a cycle.
 
+> **Why skip the parent?** In an undirected graph, every edge `(u, v)` is stored in both adjacency lists (`u → v` and `v → u`). When DFS moves from `0` to `1`, vertex `0` is already marked visited and shows up as a neighbor of `1`. Without the `neighbor != parent` check, DFS would treat that same edge going back to `0` as a cycle — even on a simple 2-node graph `0 — 1` with no cycle.
+
 ### Algorithm
 
 ```
