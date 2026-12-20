@@ -43,6 +43,7 @@ tags: [dsa, arrays, sorting, heap-sort, algorithm of heap-sort, pseudocode of he
 
 ```plaintext title="Heap Sort"
 procedure heapSort(A: list of sortable items)
+    heapSize = length(A)
     buildMaxHeap(A)
     for end = length(A) down to 2 do
         swap(A[1], A[end])
